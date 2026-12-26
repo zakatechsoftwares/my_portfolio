@@ -6,6 +6,10 @@ import portrait from "../public/myprofilepix.png"
 const projects = "/projectWithComments"
 const cases = "/casesManagedWithComments"
 const github = "https://github.com/zakatechsoftwares"
+// Set NEXT_PUBLIC_CLOUD_SIGNUP_URL on Vercel once Cloud production is live.
+// Until then the button asks visitors to get in touch instead.
+const cloudSignup = process.env.NEXT_PUBLIC_CLOUD_SIGNUP_URL || ""
+const cloudEnquiry = "mailto:zakatechsoftware@gmail.com?subject=Zakatech%20EMR%20Cloud"
 
 const clinicalSkills = [
   "Antenatal and intrapartum care",
@@ -54,6 +58,7 @@ export default function Home() {
             </Link>
             <nav aria-label="Main navigation" className="flex flex-wrap gap-x-5 text-sm font-semibold text-slate-700">
               <a href="#work" className={`rounded py-3 hover:text-teal-800 ${focus}`}>Selected work</a>
+              <a href="#emr-cloud" className={`rounded py-3 hover:text-teal-800 ${focus}`}>EMR Cloud</a>
               <a href="#expertise" className={`rounded py-3 hover:text-teal-800 ${focus}`}>Expertise</a>
               <a href={github} className={`rounded py-3 hover:text-teal-800 ${focus}`}>GitHub</a>
             </nav>
@@ -107,6 +112,15 @@ export default function Home() {
                 <h3 className="text-xl font-semibold">Clinical case portfolio</h3>
                 <p className="mt-3 mb-6 leading-relaxed text-slate-700">Explore cases from my obstetric and gynaecological practice, including surgical care.</p>
                 <Link href={cases} className={`mt-auto rounded font-semibold text-teal-900 underline underline-offset-4 ${focus}`}>View cases managed</Link>
+              </article>
+              <article id="emr-cloud" className="flex flex-col items-start gap-4 rounded-3xl bg-teal-950 p-6 text-white sm:p-8 md:col-span-2 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-2xl">
+                  <h3 className="text-xl font-semibold">Zakatech EMR Cloud</h3>
+                  <p className="mt-3 leading-relaxed text-teal-100">Hospital records software your team uses in the browser, on a monthly subscription. Basic, Standard and Premium plans, with a 14-day free trial.</p>
+                </div>
+                <a href={cloudSignup || cloudEnquiry} className={`shrink-0 rounded-xl bg-white px-5 py-3 font-semibold text-teal-950 hover:bg-teal-50 ${focus}`}>
+                  {cloudSignup ? "Sign up for Zakatech EMR Cloud" : "Ask about Zakatech EMR Cloud"}
+                </a>
               </article>
             </div>
           </section>
